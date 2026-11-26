@@ -9,7 +9,7 @@ All files have been converted and resized to WebP. Unsplash permits use without 
 - Vero Beach: Jesse Paul, [Indian River Lagoon at sunset](https://unsplash.com/photos/UedhS0tsKB8), Unsplash License.
 
 - Martin County: tim hardaway, [Jensen Beach sunrise](https://www.pexels.com/photo/stunning-sunrise-over-jensen-beach-florida-37121039/), Pexels License.
-- Indian River County: the existing Vero Beach photo listed above.
+- Indian River County: Lacie Cueto, [Sebastian Inlet beach](https://images.unsplash.com/photo-1516633630673-67bbad747022), Unsplash License.
 - Concrete patio illustration: Curtis Adams, [concrete patio of house](https://www.pexels.com/photo/concrete-patio-of-house-18041828/), Pexels License.
 - Patio extension illustration: Ryan Stephens, [backyard patio construction](https://www.pexels.com/photo/backyard-patio-construction-in-texas-home-33404224/), Pexels License.
 
