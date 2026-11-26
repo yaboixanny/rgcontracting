@@ -245,3 +245,24 @@ a.google-review-badge:hover{box-shadow:0 5px 18px #0003;transform:translateY(-2p
  .mobile-call-float:not([hidden]){position:fixed;right:18px;bottom:max(18px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;background:#c84c00;color:#fff;box-shadow:0 4px 16px #0005}
  .mobile-call-float:hover{background:#a73f00}
 }
+/* Father-and-son photo: keep both people visible on desktop and mobile. */
+.ricardo-photo img,.about-story-photo img{object-position:center center}
+/* Reviews: MBG-inspired split layout with non-intercepting animated columns. */
+.home-reviews .reviews-inner{display:grid;grid-template-columns:minmax(240px,.85fr) minmax(0,1.4fr);gap:60px;align-items:center}
+.home-reviews .reviews-heading{text-align:left;margin:0}
+.home-reviews .reviews-heading>p{margin:18px 0 0}
+.home-reviews .google-review-badge{margin:24px 0 0}
+.home-reviews .reviews-call{margin:24px 0 0}
+.reviews-stream{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-width:0;touch-action:pan-y}
+.review-stream-column{height:590px;overflow:hidden;min-width:0;mask-image:linear-gradient(transparent,#000 5%,#000 95%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 95%,transparent);touch-action:pan-y}
+.review-stream-track{animation:reviews-scroll 70s linear infinite;will-change:transform}
+.review-stream-column:nth-child(2) .review-stream-track{animation-duration:82s;animation-direction:reverse}
+.review-stream-list{display:grid;gap:14px;padding-bottom:14px}
+.scroll-review{margin:0;background:#fff;border-radius:8px;overflow:hidden}
+.scroll-review img{display:block;width:100%;height:auto}
+.reviews-stream:hover .review-stream-track,.reviews-stream:focus-within .review-stream-track{animation-play-state:paused}
+@keyframes reviews-scroll{to{transform:translateY(-50%)}}
+@media(max-width:700px){.home-reviews .reviews-inner{grid-template-columns:1fr;gap:28px}.home-reviews .reviews-heading{text-align:center}.home-reviews .reviews-heading>p{margin:18px auto 0}.home-reviews .google-review-badge{margin:22px auto 0}.home-reviews .reviews-call{margin:22px auto 0}.reviews-stream{gap:10px}.review-stream-column{height:400px}.review-stream-list{gap:10px;padding-bottom:10px}}
+@media(max-width:480px){.reviews-stream{grid-template-columns:1fr}.review-stream-column{height:350px}.review-stream-column:nth-child(2){display:none}}
+@media(prefers-reduced-motion:reduce){.review-stream-column{height:auto;overflow:visible;mask-image:none;-webkit-mask-image:none}.review-stream-track{animation:none!important}.review-stream-list[aria-hidden="true"]{display:none}}
+@media(max-width:480px){.review-stream-column:nth-child(2){display:block}}
