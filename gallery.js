@@ -5,6 +5,7 @@ document.querySelectorAll('.driveway-gallery').forEach(gallery => {
   const image = dialog.querySelector('.gallery-full-image');
   const count = dialog.querySelector('.gallery-count');
   const caption = dialog.querySelector('.gallery-caption');
+  if (thumbnails.length <= 1) dialog.querySelectorAll('.gallery-prev, .gallery-next').forEach(button => { button.hidden = true; });
   let current = 0;
   let trigger;
   const show = index => {

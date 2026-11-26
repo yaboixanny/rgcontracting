@@ -45,13 +45,15 @@ def homepage_services(linked=True):
   'concrete-driveway-repair': ('driveways/driveway-03.webp', 'Fresh concrete repair in a curved driveway'),
   'concrete-driveway-installation': ('driveways/driveway-01.webp', 'Freshly placed concrete driveway section'),
   'concrete-driveway-extension': ('driveways/driveway-07.webp', 'New concrete driveway extension alongside existing driveway'),
+  'concrete-patios': ('concrete-patio-stock.webp', 'Illustrative stock photo of a concrete patio beside a home'),
+  'concrete-patio-extensions': ('patio-extension-stock.webp', 'Illustrative stock photo of a backyard patio construction site'),
   'concrete-foundations': ('concrete-foundations.webp', 'Fresh concrete foundation slab during construction'),
   'concrete-slabs': ('concrete-slab.webp', 'Finished concrete slab on a property'),
   'pole-barn-slabs': ('pole-barn-slab.webp', 'Concrete slab beneath a pole barn structure'),
   'concrete-culverts': ('driveways/driveway-12.webp', 'Concrete culvert crossing beside a driveway'),
  }
  def card(slug, title, description):
-  photo = (f'<div class="service-photo-frame"><img class="service-photo {"pole-barn-photo" if slug == "pole-barn-slabs" else ""}" src="/images/{images[slug][0]}" alt="{escape(images[slug][1], quote=True)}" loading="lazy" width="765" height="1020"></div>' if slug in images else f'<div class="service-photo-placeholder" role="img" aria-label="Photo placeholder for {title.lower()}"><span>PROJECT PHOTO COMING SOON</span></div>')
+  photo = (f'<div class="service-photo-frame"><img class="service-photo {"pole-barn-photo" if slug == "pole-barn-slabs" else ""}" src="/images/{images[slug][0]}" alt="{escape(images[slug][1], quote=True)}" loading="lazy" width="765" height="1020">{"<span class=stock-photo-label>Illustrative photo</span>" if slug in ("concrete-patios", "concrete-patio-extensions") else ""}</div>' if slug in images else f'<div class="service-photo-placeholder" role="img" aria-label="Photo placeholder for {title.lower()}"><span>PROJECT PHOTO COMING SOON</span></div>')
   link = f'<a href="/services/{slug}/" aria-label="Learn more about {title.lower()}">Learn more <span aria-hidden="true">→</span></a>' if linked else ''
   return f'<article class="home-service-card">{photo}<div class="home-service-content"><h3>{title}</h3><p>{description}</p>{link}</div></article>'
  return '<section class="home-services" aria-labelledby="home-services-title"><div class="home-services-inner"><div class="home-services-heading"><h2 id="home-services-title">Our concrete services</h2><p>Concrete work for homes and properties throughout St. Lucie, Martin, Indian River, and Okeechobee counties.</p></div><div class="home-services-grid">' + ''.join(card(*item) for item in items) + '</div></div></section>'
@@ -70,6 +72,22 @@ def homepage_project_gallery():
  buttons = ''.join(f'<button type="button" class="gallery-thumb" aria-label="Open photo {i} of {total}: {escape(description, quote=True)}"><img src="/images/{filename}" alt="{escape(description, quote=True)}" loading="lazy" width="765" height="1020"></button>' for i,(filename,description) in enumerate(extras,13))
  return gallery.replace('</div><dialog class="gallery-dialog"', buttons + '</div><dialog class="gallery-dialog"', 1)
 
+
+def project_gallery(photos):
+ total = len(photos)
+ buttons = ''.join(f'<button type="button" class="gallery-thumb" aria-label="Open photo {i} of {total}: {escape(description, quote=True)}"><img src="/images/{filename}" alt="{escape(description, quote=True)}" loading="lazy"></button>' for i, (filename, description) in enumerate(photos, 1))
+ return '<section class="driveway-gallery" id="our-work" aria-labelledby="project-gallery-title"><div class="driveway-gallery-heading"><h2 id="project-gallery-title">See our work</h2><p>Explore photos from our concrete projects. Select a photo to view the gallery.</p></div><div class="driveway-gallery-grid">' + buttons + '</div><dialog class="gallery-dialog" aria-label="Concrete project photo viewer"><div class="gallery-dialog-inner"><button class="gallery-close" type="button" aria-label="Close photo gallery">Close ✕</button><div class="gallery-stage"><button class="gallery-prev" type="button" aria-label="Previous photo">‹</button><img class="gallery-full-image" alt=""><button class="gallery-next" type="button" aria-label="Next photo">›</button></div><div class="gallery-info"><span class="gallery-count" aria-live="polite"></span><span class="gallery-caption"></span></div></div></dialog></section>'
+
+def patio_details(slug):
+ if slug == 'concrete-patios':
+  heading = 'Concrete patios made for outdoor living'
+  intro = 'A concrete patio can create a useful place to gather, relax, and enjoy your backyard. Talk with Ricardo about a layout that fits your home and the way you use your outdoor space.'
+  items = [('A patio that fits your space', 'Discuss the size, shape, and location of your new patio, including room for furniture and everyday access.'), ('Thoughtful site planning', 'We can discuss access, drainage, and how the new concrete will meet your home and surrounding landscape.'), ('A practical finish', 'Choose a finish suited to your project and talk through the details before work begins.')]
+ else:
+  heading = 'More room beyond your builder patio'
+  intro = 'Many new homes come with a small patio that leaves little room for outdoor furniture or gatherings. A concrete addition can give you more usable space while connecting to your existing patio.'
+  items = [('Make room to enjoy', 'Plan extra space for a table, seating, grilling, or the activities you enjoy outdoors.'), ('Connect to existing concrete', 'Discuss the transition between the current patio and the new section, including layout and finish.'), ('Plan around your property', 'Review access, drainage, available space, and any project requirements with Ricardo.')]
+ return '<section class="home-services patio-details"><div class="home-services-inner"><div class="home-services-heading"><h2>' + heading + '</h2><p>' + intro + '</p></div><div class="home-services-grid">' + ''.join(f'<article class="home-service-card"><div class="home-service-content"><h3>{title}</h3><p>{description}</p></div></article>' for title, description in items) + '</div></div></section>'
 
 def homepage_reviews():
  screenshots = [('/images/reviews/review-01.webp', 'Five-star customer review by Daviel Diaz'), ('/images/reviews/review-02.webp', 'Five-star customer review by timothy oconnor'), ('/images/reviews/review-03.webp', 'Five-star customer review by amy Anderson'), ('/images/reviews/review-04.webp', 'Five-star customer review by andrew s'), ('/images/reviews/review-05.webp', 'Five-star customer review by Mark Smith'), ('/images/reviews/review-06.webp', 'Five-star customer review by arcem414 yahoo.com'), ('/images/reviews/review-13.webp', 'Five-star customer review by L Bright'), ('/images/reviews/review-14.webp', 'Five-star customer review by Althea Dukes'), ('/images/reviews/review-15.webp', 'Five-star customer review by Allen Michael'), ('/images/reviews/review-16.webp', 'Five-star customer review by Jessica Fortier'), ('/images/reviews/review-17.webp', 'Five-star customer review by Claudia Marquez')]
@@ -107,6 +125,8 @@ def homepage_locations():
   'fort-pierce': ('fort-pierce.webp', 'Sunset over the water in Fort Pierce'),
   'okeechobee': ('lake-okeechobee.webp', 'A view across Lake Okeechobee from Pahokee'),
   'vero-beach': ('vero-beach.webp', 'The Indian River Lagoon at sunset in Vero Beach'),
+  'martin-county': ('martin-county.webp', 'Sunrise at Jensen Beach in Martin County'),
+  'indian-river-county': ('vero-beach.webp', 'The Indian River Lagoon in Vero Beach, Indian River County'),
  }
  def card(slug, name, heading, description):
   photo = (f'<div class="location-photo-frame"><img class="location-photo" src="/images/{photos[slug][0]}" alt="{photos[slug][1]}" loading="lazy"></div>' if slug in photos else f'<div class="service-photo-placeholder" role="img" aria-label="Photo placeholder for {name}"><span>LOCATION PHOTO COMING SOON</span></div>')
@@ -143,18 +163,26 @@ for slug,title,heading,desc,detail,points,related in services:
   body = service_hero(title, desc, points, service_options.get(slug)).replace('class="contractor-hero"', 'class="contractor-hero pole-barn-hero"')
  if slug == 'concrete-slabs':
   body = body.replace('class="contractor-hero"', 'class="contractor-hero concrete-slab-hero"')
- hero_images = {'concrete-driveways':'driveways/driveway-02.webp', 'concrete-driveway-repair':'driveways/driveway-03.webp', 'concrete-driveway-installation':'driveways/driveway-01.webp', 'concrete-driveway-extension':'driveways/driveway-07.webp', 'concrete-foundations':'concrete-foundations.webp', 'concrete-slabs':'concrete-slab.webp', 'pole-barn-slabs':'pole-barn-slab.webp', 'concrete-culverts':'driveways/driveway-12.webp'}
+ hero_images = {'concrete-driveways':'driveways/driveway-02.webp', 'concrete-driveway-repair':'driveways/driveway-03.webp', 'concrete-driveway-installation':'driveways/driveway-01.webp', 'concrete-driveway-extension':'driveways/driveway-07.webp', 'concrete-foundations':'concrete-foundations.webp', 'concrete-slabs':'concrete-slab.webp', 'pole-barn-slabs':'pole-barn-slab.webp', 'concrete-culverts':'driveways/driveway-12.webp', 'concrete-patios':'concrete-patio-stock.webp', 'concrete-patio-extensions':'patio-extension-stock.webp'}
  if slug in hero_images:
   body = body.replace('class="contractor-hero', f'style="--service-hero-image:url(/images/{hero_images[slug]})" class="contractor-hero service-photo-hero', 1)
+ if slug in ('concrete-patios', 'concrete-patio-extensions'):
+  body = body.replace('<div class="contractor-hero-inner">', '<span class="hero-stock-label">Illustrative photo</span><div class="contractor-hero-inner">', 1)
+  body += patio_details(slug)
  body += why_choose_us()+homepage_reviews()
  if slug in ('concrete-driveways', 'concrete-driveway-installation', 'concrete-driveway-repair', 'concrete-driveway-extension'):
   body += driveway_gallery().replace('Our driveway work', 'See our work')
+ elif slug == 'pole-barn-slabs':
+  body += project_gallery([('pole-barn-slab.webp', 'Concrete slab beneath a pole barn structure')] + [(f'pole-barns/pole-barn-{i:02}.webp', f'Pole barn concrete project photo {i}') for i in range(1, 6)])
+ elif slug in ('concrete-foundations', 'concrete-slabs', 'concrete-culverts'):
+  photos = {'concrete-foundations': [('concrete-foundations.webp', 'Fresh concrete foundation slab during construction')], 'concrete-slabs': [('concrete-slab.webp', 'Finished concrete slab on a property')], 'concrete-culverts': [('driveways/driveway-12.webp', 'Concrete culvert crossing beside a driveway')]}
+  body += project_gallery(photos[slug])
  else:
   body += homepage_work()
  write('/services/'+slug+'/',title,desc,body)
-write('/services/','Our concrete services','Explore concrete driveway, foundation, slab and culvert services.', service_hero('Concrete services', 'Concrete work for driveways, patios, foundations, slabs, and culverts across your property.', ['Driveways and driveway repairs', 'Foundations and concrete slabs', 'Pole barn slabs and concrete culverts'])+'<section class="section"><div class="section-heading"><h2>Our concrete services</h2><p>Explore concrete services for your home, building, and property.</p></div>'+cards(list(S))+'</section>'+why_choose_us()+homepage_reviews()+homepage_work())
+write('/services/','Our concrete services','Explore concrete driveway, foundation, slab and culvert services.', service_hero('Concrete services', 'Concrete work for driveways, patios, foundations, slabs, and culverts across your property.', ['Driveways and driveway repairs', 'Foundations and concrete slabs', 'Pole barn slabs and concrete culverts'])+'<section class="section"><div class="section-heading"><h2>Our concrete services</h2><p>Explore concrete services for your home, building, and property.</p></div>'+cards(list(S))+'</section>'+why_choose_us()+homepage_reviews()+homepage_project_gallery())
 for slug,name,heading,desc in locations:
- location_photos = {'st-lucie-county':'st-lucie-county.webp', 'fort-pierce':'fort-pierce.webp', 'okeechobee':'lake-okeechobee.webp', 'vero-beach':'vero-beach.webp'}
+ location_photos = {'st-lucie-county':'st-lucie-county.webp', 'fort-pierce':'fort-pierce.webp', 'okeechobee':'lake-okeechobee.webp', 'vero-beach':'vero-beach.webp', 'martin-county':'martin-county.webp', 'indian-river-county':'vero-beach.webp'}
  location_hero = hero.replace('Port St. Lucie<br>Concrete Contractor', escape(name) + '<br>Concrete Contractor')
  location_hero = location_hero.replace('class="contractor-hero"', f'style="--service-hero-image:url(/images/{location_photos.get(slug, "../hero-concrete.webp")})" class="contractor-hero service-photo-hero"', 1)
  location_content = home[len(hero):].replace(homepage_services(), homepage_services(linked=False), 1).replace(homepage_locations(), '', 1)
